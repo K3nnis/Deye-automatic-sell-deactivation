@@ -1,0 +1,35 @@
+# --- Hemmeligheder ---
+secrets.h
+.env
+*.env
+
+# --- Arduino / ESP8266 build-filer ---
+build/
+*.bin
+*.elf
+*.map
+*.hex
+*.o
+*.a
+
+# --- Editor / IDE ---
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Styresystem ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Lokale AI-assistent-filer ---
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# --- Originale billeder i rodmappen ---
+# Rensede kopier (uden GPS og private Wi-Fi-navne) ligger i docs/billeder/
+/*.jpg
+/*.jpeg
+/*.png

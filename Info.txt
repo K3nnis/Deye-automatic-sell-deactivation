@@ -1,0 +1,25 @@
+API Data test:
+https://api.energidataservice.dk/index.html
+Vælg Data:
+
+datasetName = DayAheadPrices
+start = Now-PT15M
+columns = TimeDK,PriceArea,DayAheadPriceDKK
+filter = {"PriceArea": "DK1"}
+sort = TimeDK
+limit = 1
+
+
+https://api.energidataservice.dk/dataset/DayAheadPrices?start=Now&columns=TimeDK%2C%20PriceArea%2C%20DayAheadPriceDKK&filter=%7B%22PriceArea%22%3A%22DK1%22%7D&sort=TimeDK&limit=1
+
+Nedenstående link viser 15 minutter tidl. hvilket vil vise det rigtige tidspunkt i appen:
+
+
+05-01-2026: https://api.energidataservice.dk/dataset/DayAheadPrices?start=Now-PT15M&columns=TimeDK%2C%20PriceArea%2C%20DayAheadPriceDKK&filter=%7B%22PriceArea%22%3A%22DK1%22%7D&sort=TimeDK&limit=1
+05-01-2026: https://api.energidataservice.dk/dataset/DayAheadPrices?start=Now-PT15M&columns=TimeDK%2C%20PriceArea%2C%20DayAheadPriceDKK&filter=%7B%22PriceArea%22%3A%22DK2%22%7D&sort=TimeDK&limit=1
+
+13-02-2026: https://api.energidataservice.dk/dataset/DayAheadPrices?start=now-PT15M&columns=TimeDK%2CPriceArea%2CDayAheadPriceDKK&filter=%7B%22PriceArea%22:%5B%22DK1%22%5D%7D&sort=TimeDK&limit=1&timezone=DK
+13-02-2026: https://api.energidataservice.dk/dataset/DayAheadPrices?start=now-PT15M&columns=TimeDK%2CPriceArea%2CDayAheadPriceDKK&filter=%7B%22PriceArea%22:%5B%22DK2%22%5D%7D&sort=TimeDK&limit=1&timezone=DK
+
+13-02-2026: https://api.energidataservice.dk/dataset/DayAheadPrices?start=Now-PT15M&columns=TimeDK%2CPriceArea%2CDayAheadPriceDKK&filter=%7B%22PriceArea%22%3A%20%22DK1%22%7D&sort=TimeDK&limit=1
+13-02-2026: https://api.energidataservice.dk/dataset/DayAheadPrices?start=Now-PT15M&columns=TimeDK%2CPriceArea%2CDayAheadPriceDKK&filter=%7B%22PriceArea%22%3A%20%22DK2%22%7D&sort=TimeDK&limit=1
