@@ -68,10 +68,17 @@ følger med ESP8266-boardpakken.
    opsætnings-hotspottet (mindst 8 tegn). `secrets.h` bliver aldrig uploadet til GitHub.
 3. Åbn `.ino`-filen i Arduino IDE, og upload til ESP8266.
 
+### Alternativ: færdig firmware
+
+Under [Releases](../../releases/latest) ligger en færdigkompileret `.bin`-fil til V1.4 (NodeMCU 1.0).
+Den kan flashes med fx [ESP Flasher](https://esp.huhn.me/) eller uploades via OTA på
+`http://autospot.local/update`. Den færdige firmware bruger standardkodeordet **`Deye1234`** til
+opsætnings-hotspottet. Vil du have dit eget kodeord, skal du kompilere selv som beskrevet ovenfor.
+
 ### Første gang: forbind til Wi-Fi
 
 1. Tilslut enheden til strøm. Den opretter et Wi-Fi-hotspot, der hedder **AutoSpotSetup**.
-2. Forbind med telefonen og brug kodeordet fra din `secrets.h`.
+2. Forbind med telefonen og brug kodeordet fra din `secrets.h` (eller `Deye1234` med den færdige firmware).
 3. Gå til `http://192.168.4.1`, tryk **Configure WiFi**, vælg dit netværk og indtast kodeordet.
 
 | | |
