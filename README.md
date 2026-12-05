@@ -40,7 +40,19 @@ Styringen sker direkte på inverteren via **Modbus RS485** gennem et MAX485-modu
 | DI | D2 (GPIO4) |
 | A / B | RS485 A/B på inverteren via RJ45 (se diagrammet) |
 
-Diagrammet findes også som redigerbar fil i `Diagram.drawio` (åbnes på [diagrams.net](https://app.diagrams.net)) og som PDF.
+Diagrammet findes også som redigerbar fil i [`docs/diagram.drawio`](docs/diagram.drawio) (åbnes på [diagrams.net](https://app.diagrams.net)) og som [PDF](docs/diagram.pdf).
+
+## Mappestruktur
+
+```
+AutoSpot/
+  AutoSpot.ino           Firmware (åbnes i Arduino IDE)
+  secrets.example.h      Skabelon til secrets.h
+docs/
+  billeder/              Billeder til README
+  diagram.drawio / .pdf  Forbindelsesdiagram
+  api-noter.txt          Noter og eksempler på Energinet API-URL'er
+```
 
 ## Software og afhængigheder
 
@@ -53,20 +65,19 @@ Projektet bygges med **Arduino IDE** (eller arduino-cli).
 
 | Bibliotek | Forfatter | Bruges i |
 |---|---|---|
-| WiFiManager | tzapu | Alle versioner |
-| ArduinoJson (v6.x) | Benoit Blanchon | Alle versioner |
-| ModbusMaster | Doc Walker | Alle versioner |
-| ElegantOTA | Ayush Sharma | V1.4 |
+| WiFiManager | tzapu | Wi-Fi-opsætning |
+| ArduinoJson (v6.x) | Benoit Blanchon | Læser API-svaret |
+| ModbusMaster | Doc Walker | Modbus til inverteren |
+| ElegantOTA | Ayush Sharma | Firmwareopdatering over Wi-Fi |
 
 `ESP8266WiFi`, `ESP8266HTTPClient`, `ESP8266WebServer`, `ESP8266mDNS`, `SoftwareSerial` og `LittleFS`
 følger med ESP8266-boardpakken.
 
 ## Opsætning
 
-1. Åbn mappen for den version, du vil bruge, fx `V1.4/Deye_automatic_sell_deactivation_V1_4/`.
-2. **Kopier `secrets.example.h` til `secrets.h`** i samme mappe, og vælg dit eget kodeord til
+1. **Kopier `AutoSpot/secrets.example.h` til `AutoSpot/secrets.h`**, og vælg dit eget kodeord til
    opsætnings-hotspottet (mindst 8 tegn). `secrets.h` bliver aldrig uploadet til GitHub.
-3. Åbn `.ino`-filen i Arduino IDE, og upload til ESP8266.
+2. Åbn `AutoSpot/AutoSpot.ino` i Arduino IDE, og upload til ESP8266.
 
 ### Alternativ: færdig firmware
 
@@ -94,7 +105,7 @@ opsætnings-hotspottet. Vil du have dit eget kodeord, skal du kompilere selv som
 - **DK1 / DK2:** Vælg dit prisområde.
 - **Pris for deaktivering af salg:** Når prisen inkl. moms (kr./kWh) er *lig med eller under*
   denne værdi, slås salg fra. Standard er `0.10` kr.
-- **Indstillinger** (V1.4): Ret Energinet API-adresserne, hvis API'et ændrer sig, og opdater
+- **Indstillinger:** Ret Energinet API-adresserne, hvis API'et ændrer sig, og opdater
   firmware via `http://autospot.local/update`.
 
 > **Bemærk:** Prisen er den rå spotpris + moms. Nettarif, afgifter og elselskabets tillæg er
@@ -112,7 +123,8 @@ opsætnings-hotspottet. Vil du have dit eget kodeord, skal du kompilere selv som
 | V1.2 | Opdatering hvert 5. minut, nyt API-filter (`Now-PT15M`) |
 | V1.1 | Første version |
 
-Brug **V1.4**, medmindre du har en særlig grund til andet.
+Koden i `AutoSpot/` er altid den nyeste version. Ældre versioner kan hentes under
+[Releases](../../releases).
 
 ## API
 
@@ -122,7 +134,7 @@ Data kommer fra datasættet `DayAheadPrices` hos Energi Data Service. Eksempel (
 https://api.energidataservice.dk/dataset/DayAheadPrices?start=Now-PT15M&columns=TimeDK%2CPriceArea%2CDayAheadPriceDKK&filter=%7B%22PriceArea%22%3A%20%22DK1%22%7D&sort=TimeDK&limit=1
 ```
 
-Se `Info.txt` for flere varianter af URL'en.
+Se [`docs/api-noter.txt`](docs/api-noter.txt) for flere varianter af URL'en.
 
 ## Ansvarsfraskrivelse
 

@@ -28,6 +28,10 @@ desktop.ini
 CLAUDE.md
 CLAUDE.local.md
 
+# --- Lokalt arkiv (gamle versionsmapper og originale billeder) ---
+# Gamle versioner findes under Releases på GitHub (v1.1–v1.4)
+arkiv/
+
 # --- Originale billeder i rodmappen ---
 # Rensede kopier (uden GPS og private Wi-Fi-navne) ligger i docs/billeder/
 /*.jpg
